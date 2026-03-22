@@ -1,0 +1,236 @@
+[
+  {
+    "ticker": "COP",
+    "sector": "Energy",
+    "type": "HIGH CONVICTION",
+    "priority": 1,
+    "message": "Strong Buy \u2014 conviction 73.5% | all 3 models aligned",
+    "detail": "Ensemble: UP | Classifier: UP | Predicted: $135.62 (+11.79%)",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "META",
+    "sector": "Technology",
+    "type": "HIGH CONVICTION",
+    "priority": 1,
+    "message": "Strong Buy \u2014 conviction 77.1% | all 3 models aligned",
+    "detail": "Ensemble: UP | Classifier: UP | Predicted: $642.32 (+2.37%)",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "PG",
+    "sector": "Defensive",
+    "type": "HIGH CONVICTION",
+    "priority": 1,
+    "message": "Strong Buy \u2014 conviction 89.7% | all 3 models aligned",
+    "detail": "Ensemble: UP | Classifier: UP | Predicted: $160.76 (+5.68%)",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "AMD",
+    "sector": "Technology",
+    "type": "NEAR TRIGGER",
+    "priority": 2,
+    "message": "All 3 models aligned UP but confidence 50.7% just below threshold",
+    "detail": "Raise to 58%+ confidence to unlock signal | Accuracy: 55.0%",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "AMD",
+    "sector": "Technology",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts +5.27% over 7 days \u2014 unusually large move",
+    "detail": "$196.58 \u2192 $206.94 | Range: $N/A\u2013$N/A | Signal: NO SIGNAL",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "CAT",
+    "sector": "Industrials",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts +12.73% over 7 days \u2014 unusually large move",
+    "detail": "$699.78 \u2192 $788.85 | Range: $N/A\u2013$N/A | Signal: LOW CONFIDENCE",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "COP",
+    "sector": "Energy",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts +11.79% over 7 days \u2014 unusually large move",
+    "detail": "$121.32 \u2192 $135.62 | Range: $N/A\u2013$N/A | Signal: STRONG BUY",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "EQT",
+    "sector": "Energy",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts +5.18% over 7 days \u2014 unusually large move",
+    "detail": "$64.31 \u2192 $67.64 | Range: $N/A\u2013$N/A | Signal: LOW CONFIDENCE",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "GEV",
+    "sector": "Industrials",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts +11.32% over 7 days \u2014 unusually large move",
+    "detail": "$827.37 \u2192 $920.99 | Range: $N/A\u2013$N/A | Signal: STRONG BUY",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "LLY",
+    "sector": "Healthcare",
+    "type": "CONFLICTED HIGH CONF",
+    "priority": 2,
+    "message": "Conflicted signal but classifier confidence 89.5% \u2014 worth watching for resolution",
+    "detail": "Ensemble: DOWN vs Classifier: UP | Accuracy: 75.0%",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "MSFT",
+    "sector": "Technology",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts -7.26% over 7 days \u2014 unusually large move",
+    "detail": "$399.95 \u2192 $370.93 | Range: $N/A\u2013$N/A | Signal: LOW CONFIDENCE",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "NEE",
+    "sector": "Utilities",
+    "type": "CONFLICTED HIGH CONF",
+    "priority": 2,
+    "message": "Conflicted signal but classifier confidence 75.9% \u2014 worth watching for resolution",
+    "detail": "Ensemble: UP vs Classifier: DOWN | Accuracy: 65.0%",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "NVDA",
+    "sector": "Technology",
+    "type": "CONFLICTED HIGH CONF",
+    "priority": 2,
+    "message": "Conflicted signal but classifier confidence 76.5% \u2014 worth watching for resolution",
+    "detail": "Ensemble: UP vs Classifier: DOWN | Accuracy: 55.0%",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "PG",
+    "sector": "Defensive",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts +5.68% over 7 days \u2014 unusually large move",
+    "detail": "$152.12 \u2192 $160.76 | Range: $N/A\u2013$N/A | Signal: STRONG BUY",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "PLTR",
+    "sector": "Technology",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts -11.43% over 7 days \u2014 unusually large move",
+    "detail": "$152.72 \u2192 $135.27 | Range: $N/A\u2013$N/A | Signal: CONFLICTED",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "PWR",
+    "sector": "Industrials",
+    "type": "CONFLICTED HIGH CONF",
+    "priority": 2,
+    "message": "Conflicted signal but classifier confidence 73.4% \u2014 worth watching for resolution",
+    "detail": "Ensemble: UP vs Classifier: DOWN | Accuracy: 55.0%",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "PWR",
+    "sector": "Industrials",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts +6.52% over 7 days \u2014 unusually large move",
+    "detail": "$574.02 \u2192 $611.42 | Range: $N/A\u2013$N/A | Signal: CONFLICTED",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "TSLA",
+    "sector": "Technology",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts -7.96% over 7 days \u2014 unusually large move",
+    "detail": "$395.56 \u2192 $364.09 | Range: $N/A\u2013$N/A | Signal: CONFLICTED",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "UNH",
+    "sector": "Healthcare",
+    "type": "NEAR TRIGGER",
+    "priority": 2,
+    "message": "2+ models aligned DOWN, confidence 58.5% approaching 55% gate",
+    "detail": "Vote alignment: 2/3 | Accuracy: 70.0%",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "VNQ",
+    "sector": "Real Estate",
+    "type": "CONFLICTED HIGH CONF",
+    "priority": 2,
+    "message": "Conflicted signal but classifier confidence 72.5% \u2014 worth watching for resolution",
+    "detail": "Ensemble: UP vs Classifier: DOWN | Accuracy: 55.0%",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "WMT",
+    "sector": "Defensive",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts +13.22% over 7 days \u2014 unusually large move",
+    "detail": "$125.99 \u2192 $142.64 | Range: $N/A\u2013$N/A | Signal: STRONG BUY",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "XLU",
+    "sector": "Utilities",
+    "type": "CONFLICTED HIGH CONF",
+    "priority": 2,
+    "message": "Conflicted signal but classifier confidence 76.1% \u2014 worth watching for resolution",
+    "detail": "Ensemble: UP vs Classifier: DOWN | Accuracy: 50.0%",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "XLU",
+    "sector": "Utilities",
+    "type": "LARGE MOVE FORECAST",
+    "priority": 2,
+    "message": "Ensemble forecasts +6.81% over 7 days \u2014 unusually large move",
+    "detail": "$47.26 \u2192 $50.48 | Range: $N/A\u2013$N/A | Signal: CONFLICTED",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "AAPL",
+    "sector": "Technology",
+    "type": "ACCURACY WATCH",
+    "priority": 3,
+    "message": "Model accuracy 35.0% \u2014 treat all signals with caution",
+    "detail": "Signal: LOW CONFIDENCE | Confidence: 61.2%",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "AMZN",
+    "sector": "Technology",
+    "type": "ACCURACY WATCH",
+    "priority": 3,
+    "message": "Model accuracy 25.0% \u2014 treat all signals with caution",
+    "detail": "Signal: LOW CONFIDENCE | Confidence: 71.4%",
+    "timestamp": "2026-03-19 11:05"
+  },
+  {
+    "ticker": "CAT",
+    "sector": "Industrials",
+    "type": "ACCURACY WATCH",
+    "priority": 3,
+    "message": "Model accuracy 35.0% \u2014 treat all signals with caution",
+    "detail": "Signal: LOW CONFIDENCE | Confidence: 72.2%",
+    "timestamp": "2026-03-19 11:05"
+  }
+]

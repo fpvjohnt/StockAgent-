@@ -1,0 +1,11 @@
+duckdb
+anthropic
+yfinance
+prophet
+statsmodels
+pandas-ta
+xgboost
+scikit-learn
+pandas
+numpy
+requests

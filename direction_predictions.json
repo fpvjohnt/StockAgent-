@@ -1,0 +1,122 @@
+{
+  "AAPL": {
+    "direction": "UP",
+    "confidence": 61.2,
+    "accuracy": 35.0
+  },
+  "TSLA": {
+    "direction": "UP",
+    "confidence": 66.1,
+    "accuracy": 65.0
+  },
+  "NVDA": {
+    "direction": "DOWN",
+    "confidence": 76.5,
+    "accuracy": 55.0
+  },
+  "MSFT": {
+    "direction": "DOWN",
+    "confidence": 55.4,
+    "accuracy": 40.0
+  },
+  "AMZN": {
+    "direction": "UP",
+    "confidence": 71.4,
+    "accuracy": 25.0
+  },
+  "META": {
+    "direction": "UP",
+    "confidence": 77.1,
+    "accuracy": 50.0
+  },
+  "GOOGL": {
+    "direction": "UP",
+    "confidence": 54.3,
+    "accuracy": 50.0
+  },
+  "AMD": {
+    "direction": "UP",
+    "confidence": 50.7,
+    "accuracy": 55.0
+  },
+  "PLTR": {
+    "direction": "UP",
+    "confidence": 55.7,
+    "accuracy": 50.0
+  },
+  "COP": {
+    "direction": "UP",
+    "confidence": 73.5,
+    "accuracy": 60.0
+  },
+  "EQT": {
+    "direction": "UP",
+    "confidence": 76.9,
+    "accuracy": 45.0
+  },
+  "VST": {
+    "direction": "UP",
+    "confidence": 80.5,
+    "accuracy": 45.0
+  },
+  "CAT": {
+    "direction": "UP",
+    "confidence": 72.2,
+    "accuracy": 35.0
+  },
+  "GEV": {
+    "direction": "UP",
+    "confidence": 67.4,
+    "accuracy": 55.0
+  },
+  "PWR": {
+    "direction": "DOWN",
+    "confidence": 73.4,
+    "accuracy": 55.0
+  },
+  "LLY": {
+    "direction": "UP",
+    "confidence": 89.5,
+    "accuracy": 75.0
+  },
+  "UNH": {
+    "direction": "DOWN",
+    "confidence": 58.5,
+    "accuracy": 70.0
+  },
+  "ISRG": {
+    "direction": "UP",
+    "confidence": 78.3,
+    "accuracy": 55.0
+  },
+  "WMT": {
+    "direction": "UP",
+    "confidence": 66.3,
+    "accuracy": 55.0
+  },
+  "COST": {
+    "direction": "DOWN",
+    "confidence": 57.0,
+    "accuracy": 50.0
+  },
+  "PG": {
+    "direction": "UP",
+    "confidence": 89.7,
+    "accuracy": 55.0
+  },
+  "XLU": {
+    "direction": "DOWN",
+    "confidence": 76.1,
+    "accuracy": 50.0
+  },
+  "NEE": {
+    "direction": "DOWN",
+    "confidence": 75.9,
+    "accuracy": 65.0
+  },
+  "VNQ": {
+    "direction": "DOWN",
+    "confidence": 72.5,
+    "accuracy": 55.0
+  }
+}

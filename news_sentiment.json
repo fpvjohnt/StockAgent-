@@ -1,0 +1,242 @@
+{
+  "AAPL": {
+    "avg_score": 0.1149,
+    "label": "NEUTRAL",
+    "article_count": 50,
+    "headlines": [
+      "[10-K] DocGo Inc. Files Annual Report | DCGO SEC Filing - Form 10-K",
+      "Chicago Exchange Seeks Federal Approval for Nearly Round-the-Clock Stock Trading",
+      "JPMorgan (AMJB) $4.87M autocallable notes linked to Nasdaq\u2011Tech, Russell 2000, Utilities ETF"
+    ]
+  },
+  "TSLA": {
+    "avg_score": 0.0742,
+    "label": "NEUTRAL",
+    "article_count": 50,
+    "headlines": [
+      "Cerus Corp CFO green sells $211k in shares",
+      "Tesla US Sales Sank 26% In January, But 5 Automakers Saw Electric Vehicle Growth",
+      "Is Tesla Expanding Beyond EVs Into Energy Supply in UK?"
+    ]
+  },
+  "NVDA": {
+    "avg_score": 0.4342,
+    "label": "BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "IQVIA Unveils IQVIA.ai, a Unified Agentic AI Platform Powered by NVIDIA to Improve Efficiency and Decision Making Across Life Sciences",
+      "Cerus Corp CFO green sells $211k in shares",
+      "Cerus (CERS) CLO sells shares under 10b5-1 to cover taxes"
+    ]
+  },
+  "MSFT": {
+    "avg_score": 0.2337,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "Insider Selling: Beta Bionics (NASDAQ:BBNX) Insider Sells 856 Shares of Stock",
+      "A Look At Alibaba Group Holding\u2019s Valuation As Mixed Shareholder Returns Raise Questions",
+      "Microsoft at NVIDIA GTC: New solutions for Microsoft Foundry, Azure AI infrastructure and Physical AI"
+    ]
+  },
+  "AMZN": {
+    "avg_score": 0.1685,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "Insider Selling: Beta Bionics (NASDAQ:BBNX) Insider Sells 856 Shares of Stock",
+      "Is Astera (ALAB) a Well Rounded AI Silicon Pure Play",
+      "NVIDIA Enters Production With Dynamo, the Broadly Adopted Inference Operating System for AI Factories"
+    ]
+  },
+  "META": {
+    "avg_score": 0.1722,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "Javier Olivan reports multiple Meta (NASDAQ: META) share sales across Feb\u2013Mar 2026",
+      "Advanced Micro Devices (AMD) Ties Up With Adeia in a Multi-Year IP License Agreement",
+      "Vitesse Energy (NYSE:VTS) Shares Down 4.1% - Here's What Happened"
+    ]
+  },
+  "GOOGL": {
+    "avg_score": 0.2332,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "Insider Selling: Beta Bionics (NASDAQ:BBNX) Insider Sells 856 Shares of Stock",
+      "NVIDIA Enters Production With Dynamo, the Broadly Adopted Inference Operating System for AI Factories",
+      "NVIDIA Enters Production With Dynamo, the Broadly Adopted Inference Operating System for AI Factories"
+    ]
+  },
+  "AMD": {
+    "avg_score": 0.2169,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "Supermicro unveils systems for NVIDIA Vera Rubin platform",
+      "Supermicro Reveals DCBBS\u00ae with New NVIDIA Vera Rubin NVL72, HGX Rubin NVL8, and Vera CPU Systems, Designed to Accelerate Customer Time-to-Market",
+      "Inside HPE\u2019s \u20ac55M AI factories giving Europe and the US more control over data"
+    ]
+  },
+  "PLTR": {
+    "avg_score": 0.1686,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "SPHB ETF at $118 \u2014 High Beta S&P 500 Play With $563M AUM and 32.06x P/E in a Volatile Market",
+      "3 Reasons GPC is Risky and 1 Stock to Buy Instead",
+      "AI investing platform Moby targets younger Japanese investors with local launch"
+    ]
+  },
+  "COP": {
+    "avg_score": 0.1642,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "Drone strike sparks fire at UAE\u2019s Shah gas field operated by ADNOC, Occidental",
+      "ConocoPhillips (NYSE:COP) EVP Sells $1,733,345.92 in Stock",
+      "Heather Hrap Sells 2,654 Shares of ConocoPhillips (NYSE:COP) Stock"
+    ]
+  },
+  "EQT": {
+    "avg_score": 0.1776,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "A Look At Comstock Resources (CRK) Valuation After Its Earnings Beat And New Production Guidance",
+      "Proposed sale of 4,876 EQT shares after vesting (EQT)",
+      "EQT Analyst Accused of Funneling $215K in \"Orphaned\" Funds to Spouse"
+    ]
+  },
+  "VST": {
+    "avg_score": 0.1465,
+    "label": "NEUTRAL",
+    "article_count": 50,
+    "headlines": [
+      "Do Vistra\u2019s Earnings Miss and Insider Selling Hint at a Deeper Shift in Strategy for VST?",
+      "Why Vistra Corp. (VST) Surpassed the Broader Market Today",
+      "Why Vistra Corp. (VST) Surpassed the Broader Market Today"
+    ]
+  },
+  "CAT": {
+    "avg_score": 0.2318,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "A Look At Westinghouse Air Brake Technologies (WAB) Valuation After Strong Q4 2025 Results And 2026 Growth Outlook",
+      "Caterpillar (NYSE: CAT) CEO granted 428 cash-settled phantom units",
+      "Nscale to acquire American Intelligence & Power Corporation and signs LOI with Microsoft covering 430,000 GPUs"
+    ]
+  },
+  "GEV": {
+    "avg_score": 0.3226,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "Here\u2019s Why Xcel Energy\u2019s $60 Billion Capex Plan Points to 50% Upside by 2030",
+      "Lightbridge Commends U.S. Department of Energy\u2019s Launch of",
+      "Disciplined Investors L.L.C. Has $335,000 Holdings in GE Vernova Inc. $GEV"
+    ]
+  },
+  "PWR": {
+    "avg_score": 0.288,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "WEC Energy Group Hits 12-Month High as Grid Modernization Push Gains Traction",
+      "KADENSA CAPITAL Ltd Buys New Holdings in Quanta Services, Inc.",
+      "Quanta Services Shares Sold by HighVista Strategies"
+    ]
+  },
+  "LLY": {
+    "avg_score": 0.2324,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "Restaurant Brands International (NYSE:QSR) Sets New 1-Year High - What's Next?",
+      "Abivax: Maintaining 'Strong Buy' On Buyout Speculation And Obefazimod Advancement (ABVX)",
+      "Amgen, GSK Set To Join TrumpRx Offering Deep Prescription Drug Discounts: Report"
+    ]
+  },
+  "UNH": {
+    "avg_score": 0.1543,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "UnitedHealth: Why AI Is The Secret Weapon For The Turnaround (NYSE:UNH)",
+      "UnitedHealth Group (NYSE:UNH) Shares Up 1.2% - Time to Buy?",
+      "DaVita Stock Sits at $151 With Analysts Pointing to a $190 High Target"
+    ]
+  },
+  "ISRG": {
+    "avg_score": 0.1165,
+    "label": "NEUTRAL",
+    "article_count": 50,
+    "headlines": [
+      "Intuitive Data Breach Investigation",
+      "Stronger Bet Than Intuitive Surgical Stock: PODD Delivers More",
+      "Here's Why You Should Hold DexCom Stock in Your Portfolio for Now"
+    ]
+  },
+  "WMT": {
+    "avg_score": 0.1611,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "Walmart names former U.S. Attorney as chief legal officer",
+      "Tiptree : PROXY 2025 Proxy Statement",
+      "Walmart testing rapid remodel process in some Neighborhood Market stores"
+    ]
+  },
+  "COST": {
+    "avg_score": 0.1339,
+    "label": "NEUTRAL",
+    "article_count": 50,
+    "headlines": [
+      "Will Costco Wholesale Stock Join the Trillion-Dollar Club by 2030?",
+      "Kroger CEO focused on bananas, among other things",
+      "Costco warns shoppers after salmonella contamination found in meal kits"
+    ]
+  },
+  "PG": {
+    "avg_score": 0.1555,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "The Procter & Gamble Company stock consolidates near $150 as analyst upgrades signal fresh rally pot",
+      "JPMorgan Chase Initiates Coverage on Fifth Third Bancorp",
+      "Is Church & Dwight Stock Outperforming the S&P 500?"
+    ]
+  },
+  "XLU": {
+    "avg_score": 0.3022,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 30,
+    "headlines": [
+      "David Bird: XLU ETF climbs 8.9 percent in 2026",
+      "Utilities stocks face a big rate test next week after XLU slips \u2014 what to watch",
+      "State Street Now Distributor for Select Sector SPDR ETFs"
+    ]
+  },
+  "NEE": {
+    "avg_score": 0.1774,
+    "label": "SOMEWHAT-BULLISH",
+    "article_count": 50,
+    "headlines": [
+      "NextEra Energy (NEE) EVP Daggs sells 4,934 shares at $93 in 10b5-1 plan",
+      "NextEra Surges Past Industry Over a Year: How to Play the Stock?",
+      "NextEra Surges Past Industry Over a Year: How to Play the Stock?"
+    ]
+  },
+  "VNQ": {
+    "avg_score": 0.1065,
+    "label": "NEUTRAL",
+    "article_count": 22,
+    "headlines": [
+      "Retirees Are Eyeing VNQ for Quarterly Income While Growth Investors Look Away",
+      "Vanguard vs. iShares: Is VNQ or ICF the Better U.S. REIT ETF to Buy?",
+      "Vanguard's Forgotten ETF Yields 3.5% and Could Pop in 2026 as the Fed Lowers Rates | VNQ"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "AAPL": {
+    "last_price": 250.12,
+    "predicted_price": 297.17,
+    "lower": 291.56,
+    "upper": 301.78,
+    "forecast_date": "2026-03-15",
+    "direction": "UP"
+  },
+  "TSLA": {
+    "last_price": 391.2,
+    "predicted_price": 378.68,
+    "lower": 369.78,
+    "upper": 388.51,
+    "forecast_date": "2026-03-15",
+    "direction": "DOWN"
+  },
+  "NVDA": {
+    "last_price": 180.25,
+    "predicted_price": 235.82,
+    "lower": 230.0,
+    "upper": 241.33,
+    "forecast_date": "2026-03-15",
+    "direction": "UP"
+  },
+  "MSFT": {
+    "last_price": 395.55,
+    "predicted_price": 293.76,
+    "lower": 280.37,
+    "upper": 305.26,
+    "forecast_date": "2026-03-15",
+    "direction": "DOWN"
+  },
+  "AMZN": {
+    "last_price": 207.67,
+    "predicted_price": 223.03,
+    "lower": 216.32,
+    "upper": 229.87,
+    "forecast_date": "2026-03-15",
+    "direction": "UP"
+  },
+  "META": {
+    "last_price": 613.71,
+    "predicted_price": 591.84,
+    "lower": 572.87,
+    "upper": 609.0,
+    "forecast_date": "2026-03-15",
+    "direction": "DOWN"
+  },
+  "GOOGL": {
+    "last_price": 302.28,
+    "predicted_price": 315.12,
+    "lower": 310.52,
+    "upper": 319.6,
+    "forecast_date": "2026-03-15",
+    "direction": "UP"
+  },
+  "AMD": {
+    "last_price": 193.39,
+    "predicted_price": 267.85,
+    "lower": 255.96,
+    "upper": 279.77,
+    "forecast_date": "2026-03-15",
+    "direction": "UP"
+  },
+  "PLTR": {
+    "last_price": 150.95,
+    "predicted_price": 112.09,
+    "lower": 105.69,
+    "upper": 118.24,
+    "forecast_date": "2026-03-15",
+    "direction": "DOWN"
+  }
+}

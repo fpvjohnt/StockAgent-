@@ -1,0 +1,218 @@
+{
+  "AAPL": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 41.0,
+    "dividend_rate": 1.04,
+    "payout_ratio": 0.1304,
+    "ex_dividend_date": "2026-02-08",
+    "reinvestment_choice": "UNSET"
+  },
+  "TSLA": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "NO",
+    "dividend_yield_pct": 0.0,
+    "dividend_rate": 0.0,
+    "payout_ratio": 0.0,
+    "ex_dividend_date": "N/A",
+    "reinvestment_choice": "UNSET"
+  },
+  "NVDA": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 2.0,
+    "dividend_rate": 0.04,
+    "payout_ratio": 0.0082,
+    "ex_dividend_date": "2026-03-10",
+    "reinvestment_choice": "UNSET"
+  },
+  "MSFT": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 91.0,
+    "dividend_rate": 3.64,
+    "payout_ratio": 0.2128,
+    "ex_dividend_date": "2026-05-20",
+    "reinvestment_choice": "UNSET"
+  },
+  "AMZN": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "NO",
+    "dividend_yield_pct": 0.0,
+    "dividend_rate": 0.0,
+    "payout_ratio": 0.0,
+    "ex_dividend_date": "N/A",
+    "reinvestment_choice": "UNSET"
+  },
+  "META": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 33.0,
+    "dividend_rate": 2.1,
+    "payout_ratio": 0.0894,
+    "ex_dividend_date": "2026-03-15",
+    "reinvestment_choice": "UNSET"
+  },
+  "GOOGL": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 27.0,
+    "dividend_rate": 0.84,
+    "payout_ratio": 0.0768,
+    "ex_dividend_date": "2026-03-08",
+    "reinvestment_choice": "UNSET"
+  },
+  "AMD": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "NO",
+    "dividend_yield_pct": 0.0,
+    "dividend_rate": 0.0,
+    "payout_ratio": 0.0,
+    "ex_dividend_date": "1995-04-26",
+    "reinvestment_choice": "UNSET"
+  },
+  "PLTR": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "NO",
+    "dividend_yield_pct": 0.0,
+    "dividend_rate": 0.0,
+    "payout_ratio": 0.0,
+    "ex_dividend_date": "N/A",
+    "reinvestment_choice": "UNSET"
+  },
+  "COP": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 2.77,
+    "dividend_rate": 3.36,
+    "payout_ratio": 0.5008,
+    "ex_dividend_date": "2026-02-17",
+    "reinvestment_choice": "UNSET"
+  },
+  "EQT": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 1.03,
+    "dividend_rate": 0.66,
+    "payout_ratio": 0.1926,
+    "ex_dividend_date": "2026-02-16",
+    "reinvestment_choice": "UNSET"
+  },
+  "VST": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 56.0,
+    "dividend_rate": 0.91,
+    "payout_ratio": 0.4135,
+    "ex_dividend_date": "2026-03-19",
+    "reinvestment_choice": "UNSET"
+  },
+  "CAT": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 86.0,
+    "dividend_rate": 6.04,
+    "payout_ratio": 0.3105,
+    "ex_dividend_date": "2026-01-19",
+    "reinvestment_choice": "UNSET"
+  },
+  "GEV": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 18.0,
+    "dividend_rate": 1.5,
+    "payout_ratio": 0.0707,
+    "ex_dividend_date": "2026-03-16",
+    "reinvestment_choice": "UNSET"
+  },
+  "PWR": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 8.0,
+    "dividend_rate": 0.44,
+    "payout_ratio": 0.0603,
+    "ex_dividend_date": "2026-01-01",
+    "reinvestment_choice": "UNSET"
+  },
+  "LLY": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 63.0,
+    "dividend_rate": 6.23,
+    "payout_ratio": 0.2614,
+    "ex_dividend_date": "2026-02-12",
+    "reinvestment_choice": "UNSET"
+  },
+  "UNH": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 3.1,
+    "dividend_rate": 8.84,
+    "payout_ratio": 0.6599,
+    "ex_dividend_date": "2026-03-08",
+    "reinvestment_choice": "UNSET"
+  },
+  "ISRG": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "NO",
+    "dividend_yield_pct": 0.0,
+    "dividend_rate": 0.0,
+    "payout_ratio": 0.0,
+    "ex_dividend_date": "N/A",
+    "reinvestment_choice": "UNSET"
+  },
+  "WMT": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 79.0,
+    "dividend_rate": 0.99,
+    "payout_ratio": 0.3443,
+    "ex_dividend_date": "2026-03-19",
+    "reinvestment_choice": "UNSET"
+  },
+  "COST": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 52.0,
+    "dividend_rate": 5.2,
+    "payout_ratio": 0.2704,
+    "ex_dividend_date": "2026-01-29",
+    "reinvestment_choice": "UNSET"
+  },
+  "PG": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 2.78,
+    "dividend_rate": 4.23,
+    "payout_ratio": 0.6188,
+    "ex_dividend_date": "2026-01-22",
+    "reinvestment_choice": "UNSET"
+  },
+  "XLU": {
+    "quote_type": "ETF",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 2.42,
+    "dividend_rate": 0.0,
+    "payout_ratio": null,
+    "ex_dividend_date": "N/A",
+    "reinvestment_choice": "UNSET"
+  },
+  "NEE": {
+    "quote_type": "EQUITY",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 2.69,
+    "dividend_rate": 2.49,
+    "payout_ratio": 0.6867,
+    "ex_dividend_date": "2026-02-26",
+    "reinvestment_choice": "UNSET"
+  },
+  "VNQ": {
+    "quote_type": "ETF",
+    "pays_dividend": "YES",
+    "dividend_yield_pct": 3.63,
+    "dividend_rate": 0.0,
+    "payout_ratio": null,
+    "ex_dividend_date": "N/A",
+    "reinvestment_choice": "UNSET"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "AAPL": {
+    "ensemble": "DOWN",
+    "classifier": "UP",
+    "classifier_confidence": 61.2,
+    "model_accuracy": 35.0,
+    "news": "NEUTRAL",
+    "news_score": 0.115,
+    "vote_alignment": 1,
+    "signal": "LOW CONFIDENCE"
+  },
+  "TSLA": {
+    "ensemble": "DOWN",
+    "classifier": "UP",
+    "classifier_confidence": 66.1,
+    "model_accuracy": 65.0,
+    "news": "NEUTRAL",
+    "news_score": 0.074,
+    "vote_alignment": 1,
+    "signal": "CONFLICTED"
+  },
+  "NVDA": {
+    "ensemble": "UP",
+    "classifier": "DOWN",
+    "classifier_confidence": 76.5,
+    "model_accuracy": 55.0,
+    "news": "UP",
+    "news_score": 0.434,
+    "vote_alignment": 2,
+    "signal": "CONFLICTED"
+  },
+  "MSFT": {
+    "ensemble": "DOWN",
+    "classifier": "DOWN",
+    "classifier_confidence": 55.4,
+    "model_accuracy": 40.0,
+    "news": "UP",
+    "news_score": 0.234,
+    "vote_alignment": 2,
+    "signal": "LOW CONFIDENCE"
+  },
+  "AMZN": {
+    "ensemble": "DOWN",
+    "classifier": "UP",
+    "classifier_confidence": 71.4,
+    "model_accuracy": 25.0,
+    "news": "UP",
+    "news_score": 0.169,
+    "vote_alignment": 2,
+    "signal": "LOW CONFIDENCE"
+  },
+  "META": {
+    "ensemble": "UP",
+    "classifier": "UP",
+    "classifier_confidence": 77.1,
+    "model_accuracy": 50.0,
+    "news": "UP",
+    "news_score": 0.172,
+    "vote_alignment": 3,
+    "signal": "STRONG BUY"
+  },
+  "GOOGL": {
+    "ensemble": "DOWN",
+    "classifier": "UP",
+    "classifier_confidence": 54.3,
+    "model_accuracy": 50.0,
+    "news": "UP",
+    "news_score": 0.233,
+    "vote_alignment": 2,
+    "signal": "CONFLICTED"
+  },
+  "AMD": {
+    "ensemble": "UP",
+    "classifier": "UP",
+    "classifier_confidence": 50.7,
+    "model_accuracy": 55.0,
+    "news": "UP",
+    "news_score": 0.217,
+    "vote_alignment": 3,
+    "signal": "NO SIGNAL"
+  },
+  "PLTR": {
+    "ensemble": "DOWN",
+    "classifier": "UP",
+    "classifier_confidence": 55.7,
+    "model_accuracy": 50.0,
+    "news": "UP",
+    "news_score": 0.169,
+    "vote_alignment": 2,
+    "signal": "CONFLICTED"
+  },
+  "COP": {
+    "ensemble": "UP",
+    "classifier": "UP",
+    "classifier_confidence": 73.5,
+    "model_accuracy": 60.0,
+    "news": "UP",
+    "news_score": 0.164,
+    "vote_alignment": 3,
+    "signal": "STRONG BUY"
+  },
+  "EQT": {
+    "ensemble": "UP",
+    "classifier": "UP",
+    "classifier_confidence": 76.9,
+    "model_accuracy": 45.0,
+    "news": "UP",
+    "news_score": 0.178,
+    "vote_alignment": 3,
+    "signal": "LOW CONFIDENCE"
+  },
+  "VST": {
+    "ensemble": "UP",
+    "classifier": "UP",
+    "classifier_confidence": 80.5,
+    "model_accuracy": 45.0,
+    "news": "NEUTRAL",
+    "news_score": 0.146,
+    "vote_alignment": 2,
+    "signal": "LOW CONFIDENCE"
+  },
+  "CAT": {
+    "ensemble": "UP",
+    "classifier": "UP",
+    "classifier_confidence": 72.2,
+    "model_accuracy": 35.0,
+    "news": "UP",
+    "news_score": 0.232,
+    "vote_alignment": 3,
+    "signal": "LOW CONFIDENCE"
+  },
+  "GEV": {
+    "ensemble": "UP",
+    "classifier": "UP",
+    "classifier_confidence": 67.4,
+    "model_accuracy": 55.0,
+    "news": "UP",
+    "news_score": 0.323,
+    "vote_alignment": 3,
+    "signal": "STRONG BUY"
+  },
+  "PWR": {
+    "ensemble": "UP",
+    "classifier": "DOWN",
+    "classifier_confidence": 73.4,
+    "model_accuracy": 55.0,
+    "news": "UP",
+    "news_score": 0.288,
+    "vote_alignment": 2,
+    "signal": "CONFLICTED"
+  },
+  "LLY": {
+    "ensemble": "DOWN",
+    "classifier": "UP",
+    "classifier_confidence": 89.5,
+    "model_accuracy": 75.0,
+    "news": "UP",
+    "news_score": 0.232,
+    "vote_alignment": 2,
+    "signal": "CONFLICTED"
+  },
+  "UNH": {
+    "ensemble": "DOWN",
+    "classifier": "DOWN",
+    "classifier_confidence": 58.5,
+    "model_accuracy": 70.0,
+    "news": "UP",
+    "news_score": 0.154,
+    "vote_alignment": 2,
+    "signal": "NO SIGNAL"
+  },
+  "ISRG": {
+    "ensemble": "UP",
+    "classifier": "UP",
+    "classifier_confidence": 78.3,
+    "model_accuracy": 55.0,
+    "news": "NEUTRAL",
+    "news_score": 0.117,
+    "vote_alignment": 2,
+    "signal": "MODERATE BUY"
+  },
+  "WMT": {
+    "ensemble": "UP",
+    "classifier": "UP",
+    "classifier_confidence": 66.3,
+    "model_accuracy": 55.0,
+    "news": "UP",
+    "news_score": 0.161,
+    "vote_alignment": 3,
+    "signal": "STRONG BUY"
+  },
+  "COST": {
+    "ensemble": "UP",
+    "classifier": "DOWN",
+    "classifier_confidence": 57.0,
+    "model_accuracy": 50.0,
+    "news": "NEUTRAL",
+    "news_score": 0.134,
+    "vote_alignment": 1,
+    "signal": "CONFLICTED"
+  },
+  "PG": {
+    "ensemble": "UP",
+    "classifier": "UP",
+    "classifier_confidence": 89.7,
+    "model_accuracy": 55.0,
+    "news": "UP",
+    "news_score": 0.155,
+    "vote_alignment": 3,
+    "signal": "STRONG BUY"
+  },
+  "XLU": {
+    "ensemble": "UP",
+    "classifier": "DOWN",
+    "classifier_confidence": 76.1,
+    "model_accuracy": 50.0,
+    "news": "UP",
+    "news_score": 0.302,
+    "vote_alignment": 2,
+    "signal": "CONFLICTED"
+  },
+  "NEE": {
+    "ensemble": "UP",
+    "classifier": "DOWN",
+    "classifier_confidence": 75.9,
+    "model_accuracy": 65.0,
+    "news": "UP",
+    "news_score": 0.177,
+    "vote_alignment": 2,
+    "signal": "CONFLICTED"
+  },
+  "VNQ": {
+    "ensemble": "UP",
+    "classifier": "DOWN",
+    "classifier_confidence": 72.5,
+    "model_accuracy": 55.0,
+    "news": "NEUTRAL",
+    "news_score": 0.106,
+    "vote_alignment": 1,
+    "signal": "CONFLICTED"
+  }
+}

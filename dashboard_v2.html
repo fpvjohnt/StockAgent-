@@ -1,0 +1,1573 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>AI Stock Dashboard v2</title>
+    <meta http-equiv="refresh" content="300">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e5e7eb;
+            padding: 24px;
+            margin: 0;
+        }
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 6px;
+        }
+        h2 {
+            color: #38bdf8;
+            margin-top: 32px;
+            margin-bottom: 14px;
+        }
+        .date {
+            color: #94a3b8;
+            margin-bottom: 24px;
+            font-size: 13px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .summary-box, .sector-card, .ai-box {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .summary-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        .sector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .sector-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #f8fafc;
+            margin-bottom: 10px;
+        }
+        .sector-stat {
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #cbd5e1;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .ticker {
+            font-size: 24px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+
+        .pos-strong-add { background: #16a34a; color: #fff; }
+        .pos-add        { background: #86efac; color: #0f172a; }
+        .pos-hold       { background: #334155; color: #cbd5e1; }
+        .pos-review     { background: #f59e0b; color: #0f172a; }
+        .pos-cut        { background: #fca5a5; color: #0f172a; }
+        .pos-strong-cut { background: #ef4444; color: #fff; }
+        .pos-neutral    { background: #475569; color: #cbd5e1; }
+
+        .sig-strong-buy { background: #22c55e; }
+        .sig-buy { background: #86efac; }
+        .sig-strong-sell { background: #ef4444; color: #ffffff; }
+        .sig-sell { background: #fca5a5; }
+        .sig-conflicted { background: #f59e0b; }
+        .sig-low { background: #fde047; }
+        .sig-neutral { background: #cbd5e1; }
+
+        .acc-good { background: #22c55e; }
+        .acc-mid { background: #f59e0b; }
+        .acc-bad { background: #ef4444; color: #ffffff; }
+
+        .stat {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+        .gain {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 8px 0 10px 0;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #243041;
+            margin: 12px 0;
+        }
+        .ai-box {
+            line-height: 1.7;
+            color: #d1d5db;
+            white-space: pre-wrap;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th, td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #243041;
+            text-align: left;
+            vertical-align: middle;
+        }
+        th {
+            color: #38bdf8;
+            cursor: pointer;
+        }
+        tbody tr:hover {
+            background: #0b1220;
+        }
+
+        .row-strong-buy {
+            background: rgba(34, 197, 94, 0.08);
+        }
+        .row-buy {
+            background: rgba(134, 239, 172, 0.05);
+        }
+        .row-strong-sell {
+            background: rgba(239, 68, 68, 0.08);
+        }
+        .row-sell {
+            background: rgba(252, 165, 165, 0.05);
+        }
+        .row-conflicted {
+            background: rgba(245, 158, 11, 0.07);
+        }
+        .row-low {
+            background: rgba(253, 224, 71, 0.07);
+        }
+        .row-neutral {
+            background: transparent;
+        }
+
+        .legend {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+        .alerts-box {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+        }
+        .alerts-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+        .alert-row {
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+            padding: 5px 0;
+            border-bottom: 1px solid #1f2937;
+            font-size: 12px;
+        }
+        .alert-row:last-child { border-bottom: none; }
+        .alert-ticker {
+            font-weight: bold;
+            color: #38bdf8;
+            min-width: 48px;
+        }
+        .alert-type {
+            color: #94a3b8;
+            min-width: 160px;
+            font-size: 11px;
+        }
+        .alert-msg { color: #cbd5e1; }
+    </style>
+    <script>
+        function sortTable(n) {
+            const table = document.getElementById("signalTable");
+            let switching = true;
+            let dir = "desc";
+            let switchcount = 0;
+
+            while (switching) {
+                switching = false;
+                let rows = table.rows;
+
+                for (let i = 1; i < (rows.length - 1); i++) {
+                    let shouldSwitch = false;
+                    let x = rows[i].getElementsByTagName("TD")[n];
+                    let y = rows[i + 1].getElementsByTagName("TD")[n];
+
+                    let xv = x.textContent.trim().toLowerCase();
+                    let yv = y.textContent.trim().toLowerCase();
+
+                    let xnum = parseFloat(xv.replace('%', ''));
+                    let ynum = parseFloat(yv.replace('%', ''));
+
+                    if (!isNaN(xnum) && !isNaN(ynum)) {
+                        if (dir === "asc" && xnum > ynum) shouldSwitch = true;
+                        if (dir === "desc" && xnum < ynum) shouldSwitch = true;
+                    } else {
+                        if (dir === "asc" && xv > yv) shouldSwitch = true;
+                        if (dir === "desc" && xv < yv) shouldSwitch = true;
+                    }
+
+                    if (shouldSwitch) {
+                        rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                        switching = true;
+                        switchcount++;
+                        break;
+                    }
+                }
+
+                if (!switching && switchcount === 0 && dir === "desc") {
+                    dir = "asc";
+                    switching = true;
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>AI Stock Dashboard v2 — Analyst View</h1>
+    <div class="date">Last updated: March 19, 2026 11:06 AM (auto-refreshes every 5 minutes)</div>
+
+    <div class="summary-grid">
+        <div class="summary-box">
+            <div>Total Invested</div>
+            <div class="summary-value">$20,000.00</div>
+        </div>
+        <div class="summary-box">
+            <div>Current Value</div>
+            <div class="summary-value">$20,762.62</div>
+        </div>
+        <div class="summary-box">
+            <div>Total Gain / Loss</div>
+            <div class="summary-value" style="color:#2ecc71">$762.62 (3.81%)</div>
+        </div>
+    </div>
+
+    <div class="legend">
+        <div>Green rows/badges = aligned bullish setup</div>
+        <div>Orange rows/badges = conflicted signal stack</div>
+        <div>Yellow rows/badges = weak model quality</div>
+        <div>Conviction score = accuracy + confidence + vote alignment</div>
+    </div>
+
+    
+    <div class="alerts-box">
+        <div class="alerts-title">⚡ Watchlist Alerts &nbsp;
+            <span style="font-weight:normal;font-size:12px;color:#94a3b8">
+                26 total &mdash; 🔴 3 high &nbsp; 🟡 20 med &nbsp; ⚪ 3 low
+            </span>
+        </div>
+        
+        <div class="alert-row">
+            <span>🔴</span>
+            <span class="alert-ticker">COP</span>
+            <span class="alert-type">HIGH CONVICTION</span>
+            <span class="alert-msg">Strong Buy — conviction 73.5% | all 3 models aligned</span>
+        </div>
+        <div class="alert-row">
+            <span>🔴</span>
+            <span class="alert-ticker">META</span>
+            <span class="alert-type">HIGH CONVICTION</span>
+            <span class="alert-msg">Strong Buy — conviction 77.1% | all 3 models aligned</span>
+        </div>
+        <div class="alert-row">
+            <span>🔴</span>
+            <span class="alert-ticker">PG</span>
+            <span class="alert-type">HIGH CONVICTION</span>
+            <span class="alert-msg">Strong Buy — conviction 89.7% | all 3 models aligned</span>
+        </div>
+        <div class="alert-row">
+            <span>🟡</span>
+            <span class="alert-ticker">AMD</span>
+            <span class="alert-type">NEAR TRIGGER</span>
+            <span class="alert-msg">All 3 models aligned UP but confidence 50.7% just below threshold</span>
+        </div>
+        <div class="alert-row">
+            <span>🟡</span>
+            <span class="alert-ticker">AMD</span>
+            <span class="alert-type">LARGE MOVE FORECAST</span>
+            <span class="alert-msg">Ensemble forecasts +5.27% over 7 days — unusually large move</span>
+        </div>
+        <div class="alert-row">
+            <span>🟡</span>
+            <span class="alert-ticker">CAT</span>
+            <span class="alert-type">LARGE MOVE FORECAST</span>
+            <span class="alert-msg">Ensemble forecasts +12.73% over 7 days — unusually large move</span>
+        </div>
+        <div class="alert-row">
+            <span>🟡</span>
+            <span class="alert-ticker">COP</span>
+            <span class="alert-type">LARGE MOVE FORECAST</span>
+            <span class="alert-msg">Ensemble forecasts +11.79% over 7 days — unusually large move</span>
+        </div>
+        <div class="alert-row">
+            <span>🟡</span>
+            <span class="alert-ticker">EQT</span>
+            <span class="alert-type">LARGE MOVE FORECAST</span>
+            <span class="alert-msg">Ensemble forecasts +5.18% over 7 days — unusually large move</span>
+        </div>
+        <div class="alert-row">
+            <span>🟡</span>
+            <span class="alert-ticker">GEV</span>
+            <span class="alert-type">LARGE MOVE FORECAST</span>
+            <span class="alert-msg">Ensemble forecasts +11.32% over 7 days — unusually large move</span>
+        </div>
+        <div class="alert-row">
+            <span>🟡</span>
+            <span class="alert-ticker">LLY</span>
+            <span class="alert-type">CONFLICTED HIGH CONF</span>
+            <span class="alert-msg">Conflicted signal but classifier confidence 89.5% — worth watching for resolution</span>
+        </div>
+        <div class="alert-row">
+            <span>🟡</span>
+            <span class="alert-ticker">MSFT</span>
+            <span class="alert-type">LARGE MOVE FORECAST</span>
+            <span class="alert-msg">Ensemble forecasts -7.26% over 7 days — unusually large move</span>
+        </div>
+        <div class="alert-row">
+            <span>🟡</span>
+            <span class="alert-ticker">NEE</span>
+            <span class="alert-type">CONFLICTED HIGH CONF</span>
+            <span class="alert-msg">Conflicted signal but classifier confidence 75.9% — worth watching for resolution</span>
+        </div>
+    </div>
+
+    <h2>Sector Summary</h2>
+    <div class="sector-grid">
+        
+    <div class="sector-card">
+        <div class="sector-title">Technology</div>
+        <div class="sector-stat">Avg Accuracy: <strong>47.2%</strong></div>
+        <div class="sector-stat">Avg Conviction: <strong>52.2</strong></div>
+        <div class="sector-stat">Strong Buys: <strong>1</strong></div>
+        <div class="sector-stat">Moderate Buys: <strong>0</strong></div>
+        <div class="sector-stat">Conflicted: <strong>4</strong></div>
+        <div class="sector-stat">Low Confidence: <strong>3</strong></div>
+    </div>
+    
+    <div class="sector-card">
+        <div class="sector-title">Energy</div>
+        <div class="sector-stat">Avg Accuracy: <strong>50.0%</strong></div>
+        <div class="sector-stat">Avg Conviction: <strong>51.1</strong></div>
+        <div class="sector-stat">Strong Buys: <strong>1</strong></div>
+        <div class="sector-stat">Moderate Buys: <strong>0</strong></div>
+        <div class="sector-stat">Conflicted: <strong>0</strong></div>
+        <div class="sector-stat">Low Confidence: <strong>2</strong></div>
+    </div>
+    
+    <div class="sector-card">
+        <div class="sector-title">Industrials</div>
+        <div class="sector-stat">Avg Accuracy: <strong>48.3%</strong></div>
+        <div class="sector-stat">Avg Conviction: <strong>56.3</strong></div>
+        <div class="sector-stat">Strong Buys: <strong>1</strong></div>
+        <div class="sector-stat">Moderate Buys: <strong>0</strong></div>
+        <div class="sector-stat">Conflicted: <strong>1</strong></div>
+        <div class="sector-stat">Low Confidence: <strong>1</strong></div>
+    </div>
+    
+    <div class="sector-card">
+        <div class="sector-title">Healthcare</div>
+        <div class="sector-stat">Avg Accuracy: <strong>66.7%</strong></div>
+        <div class="sector-stat">Avg Conviction: <strong>58.8</strong></div>
+        <div class="sector-stat">Strong Buys: <strong>0</strong></div>
+        <div class="sector-stat">Moderate Buys: <strong>1</strong></div>
+        <div class="sector-stat">Conflicted: <strong>1</strong></div>
+        <div class="sector-stat">Low Confidence: <strong>0</strong></div>
+    </div>
+    
+    <div class="sector-card">
+        <div class="sector-title">Defensive</div>
+        <div class="sector-stat">Avg Accuracy: <strong>53.3%</strong></div>
+        <div class="sector-stat">Avg Conviction: <strong>65.3</strong></div>
+        <div class="sector-stat">Strong Buys: <strong>2</strong></div>
+        <div class="sector-stat">Moderate Buys: <strong>0</strong></div>
+        <div class="sector-stat">Conflicted: <strong>1</strong></div>
+        <div class="sector-stat">Low Confidence: <strong>0</strong></div>
+    </div>
+    
+    <div class="sector-card">
+        <div class="sector-title">Utilities</div>
+        <div class="sector-stat">Avg Accuracy: <strong>57.5%</strong></div>
+        <div class="sector-stat">Avg Conviction: <strong>59.9</strong></div>
+        <div class="sector-stat">Strong Buys: <strong>0</strong></div>
+        <div class="sector-stat">Moderate Buys: <strong>0</strong></div>
+        <div class="sector-stat">Conflicted: <strong>2</strong></div>
+        <div class="sector-stat">Low Confidence: <strong>0</strong></div>
+    </div>
+    
+    <div class="sector-card">
+        <div class="sector-title">Real Estate</div>
+        <div class="sector-stat">Avg Accuracy: <strong>55.0%</strong></div>
+        <div class="sector-stat">Avg Conviction: <strong>57.7</strong></div>
+        <div class="sector-stat">Strong Buys: <strong>0</strong></div>
+        <div class="sector-stat">Moderate Buys: <strong>0</strong></div>
+        <div class="sector-stat">Conflicted: <strong>1</strong></div>
+        <div class="sector-stat">Low Confidence: <strong>0</strong></div>
+    </div>
+    
+    </div>
+
+    <h2>Ranked Signal Table</h2>
+    <div class="table-wrap">
+        <table id="signalTable">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0)">Ticker</th>
+                    <th onclick="sortTable(1)">Sector</th>
+                    <th onclick="sortTable(2)">Signal</th>
+                    <th onclick="sortTable(3)">Size</th>
+                    <th onclick="sortTable(4)">Conviction</th>
+                    <th onclick="sortTable(5)">Accuracy</th>
+                    <th onclick="sortTable(6)">Confidence</th>
+                    <th onclick="sortTable(7)">Align</th>
+                    <th onclick="sortTable(8)">Ensemble</th>
+                    <th onclick="sortTable(9)">Classifier</th>
+                    <th onclick="sortTable(10)">News</th>
+                    <th>7-Day Range</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+    <tr class="row-strong-buy">
+        <td><strong>PG</strong></td>
+        <td>Defensive</td>
+        <td><span class="badge sig-strong-buy">STRONG BUY</span></td>
+        <td><span class="badge pos-strong-add">Strong Add</span></td>
+        <td><strong>77.9</strong></td>
+        <td><span class="badge acc-mid">55.0%</span></td>
+        <td>89.7%</td>
+        <td>3</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-strong-buy">
+        <td><strong>COP</strong></td>
+        <td>Energy</td>
+        <td><span class="badge sig-strong-buy">STRONG BUY</span></td>
+        <td><span class="badge pos-strong-add">Strong Add</span></td>
+        <td><strong>73.4</strong></td>
+        <td><span class="badge acc-mid">60.0%</span></td>
+        <td>73.5%</td>
+        <td>3</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-strong-buy">
+        <td><strong>META</strong></td>
+        <td>Technology</td>
+        <td><span class="badge sig-strong-buy">STRONG BUY</span></td>
+        <td><span class="badge pos-strong-add">Strong Add</span></td>
+        <td><strong>70.8</strong></td>
+        <td><span class="badge acc-mid">50.0%</span></td>
+        <td>77.1%</td>
+        <td>3</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-strong-buy">
+        <td><strong>GEV</strong></td>
+        <td>Industrials</td>
+        <td><span class="badge sig-strong-buy">STRONG BUY</span></td>
+        <td><span class="badge pos-add">Add</span></td>
+        <td><strong>69.0</strong></td>
+        <td><span class="badge acc-mid">55.0%</span></td>
+        <td>67.4%</td>
+        <td>3</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-strong-buy">
+        <td><strong>WMT</strong></td>
+        <td>Defensive</td>
+        <td><span class="badge sig-strong-buy">STRONG BUY</span></td>
+        <td><span class="badge pos-add">Add</span></td>
+        <td><strong>68.5</strong></td>
+        <td><span class="badge acc-mid">55.0%</span></td>
+        <td>66.3%</td>
+        <td>3</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-buy">
+        <td><strong>ISRG</strong></td>
+        <td>Healthcare</td>
+        <td><span class="badge sig-buy">MODERATE BUY</span></td>
+        <td><span class="badge pos-add">Add</span></td>
+        <td><strong>66.7</strong></td>
+        <td><span class="badge acc-mid">55.0%</span></td>
+        <td>78.3%</td>
+        <td>2</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td>NEUTRAL</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-conflicted">
+        <td><strong>NVDA</strong></td>
+        <td>Technology</td>
+        <td><span class="badge sig-conflicted">CONFLICTED</span></td>
+        <td><span class="badge pos-review">Review</span></td>
+        <td><strong>59.9</strong></td>
+        <td><span class="badge acc-mid">55.0%</span></td>
+        <td>76.5%</td>
+        <td>2</td>
+        <td>UP</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-conflicted">
+        <td><strong>PWR</strong></td>
+        <td>Industrials</td>
+        <td><span class="badge sig-conflicted">CONFLICTED</span></td>
+        <td><span class="badge pos-review">Review</span></td>
+        <td><strong>59.9</strong></td>
+        <td><span class="badge acc-mid">55.0%</span></td>
+        <td>73.4%</td>
+        <td>2</td>
+        <td>UP</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-conflicted">
+        <td><strong>LLY</strong></td>
+        <td>Healthcare</td>
+        <td><span class="badge sig-conflicted">CONFLICTED</span></td>
+        <td><span class="badge pos-review">Review</span></td>
+        <td><strong>59.9</strong></td>
+        <td><span class="badge acc-good">75.0%</span></td>
+        <td>89.5%</td>
+        <td>2</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-conflicted">
+        <td><strong>XLU</strong></td>
+        <td>Utilities</td>
+        <td><span class="badge sig-conflicted">CONFLICTED</span></td>
+        <td><span class="badge pos-review">Review</span></td>
+        <td><strong>59.9</strong></td>
+        <td><span class="badge acc-mid">50.0%</span></td>
+        <td>76.1%</td>
+        <td>2</td>
+        <td>UP</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-conflicted">
+        <td><strong>NEE</strong></td>
+        <td>Utilities</td>
+        <td><span class="badge sig-conflicted">CONFLICTED</span></td>
+        <td><span class="badge pos-review">Review</span></td>
+        <td><strong>59.9</strong></td>
+        <td><span class="badge acc-good">65.0%</span></td>
+        <td>75.9%</td>
+        <td>2</td>
+        <td>UP</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-conflicted">
+        <td><strong>TSLA</strong></td>
+        <td>Technology</td>
+        <td><span class="badge sig-conflicted">CONFLICTED</span></td>
+        <td><span class="badge pos-review">Review</span></td>
+        <td><strong>59.1</strong></td>
+        <td><span class="badge acc-good">65.0%</span></td>
+        <td>66.1%</td>
+        <td>1</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td>NEUTRAL</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-conflicted">
+        <td><strong>VNQ</strong></td>
+        <td>Real Estate</td>
+        <td><span class="badge sig-conflicted">CONFLICTED</span></td>
+        <td><span class="badge pos-review">Review</span></td>
+        <td><strong>57.7</strong></td>
+        <td><span class="badge acc-mid">55.0%</span></td>
+        <td>72.5%</td>
+        <td>1</td>
+        <td>UP</td>
+        <td>DOWN</td>
+        <td>NEUTRAL</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-conflicted">
+        <td><strong>PLTR</strong></td>
+        <td>Technology</td>
+        <td><span class="badge sig-conflicted">CONFLICTED</span></td>
+        <td><span class="badge pos-review">Review</span></td>
+        <td><strong>55.6</strong></td>
+        <td><span class="badge acc-mid">50.0%</span></td>
+        <td>55.7%</td>
+        <td>2</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-conflicted">
+        <td><strong>GOOGL</strong></td>
+        <td>Technology</td>
+        <td><span class="badge sig-conflicted">CONFLICTED</span></td>
+        <td><span class="badge pos-review">Review</span></td>
+        <td><strong>55.1</strong></td>
+        <td><span class="badge acc-mid">50.0%</span></td>
+        <td>54.3%</td>
+        <td>2</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-neutral">
+        <td><strong>AMD</strong></td>
+        <td>Technology</td>
+        <td><span class="badge sig-neutral">NO SIGNAL</span></td>
+        <td><span class="badge pos-neutral">Neutral</span></td>
+        <td><strong>49.9</strong></td>
+        <td><span class="badge acc-mid">55.0%</span></td>
+        <td>50.7%</td>
+        <td>3</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-neutral">
+        <td><strong>UNH</strong></td>
+        <td>Healthcare</td>
+        <td><span class="badge sig-neutral">NO SIGNAL</span></td>
+        <td><span class="badge pos-neutral">Neutral</span></td>
+        <td><strong>49.9</strong></td>
+        <td><span class="badge acc-good">70.0%</span></td>
+        <td>58.5%</td>
+        <td>2</td>
+        <td>DOWN</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-conflicted">
+        <td><strong>COST</strong></td>
+        <td>Defensive</td>
+        <td><span class="badge sig-conflicted">CONFLICTED</span></td>
+        <td><span class="badge pos-review">Review</span></td>
+        <td><strong>49.5</strong></td>
+        <td><span class="badge acc-mid">50.0%</span></td>
+        <td>57.0%</td>
+        <td>1</td>
+        <td>UP</td>
+        <td>DOWN</td>
+        <td>NEUTRAL</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-low">
+        <td><strong>AAPL</strong></td>
+        <td>Technology</td>
+        <td><span class="badge sig-low">LOW CONFIDENCE</span></td>
+        <td><span class="badge pos-hold">Hold</span></td>
+        <td><strong>39.9</strong></td>
+        <td><span class="badge acc-bad">35.0%</span></td>
+        <td>61.2%</td>
+        <td>1</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td>NEUTRAL</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-low">
+        <td><strong>MSFT</strong></td>
+        <td>Technology</td>
+        <td><span class="badge sig-low">LOW CONFIDENCE</span></td>
+        <td><span class="badge pos-hold">Hold</span></td>
+        <td><strong>39.9</strong></td>
+        <td><span class="badge acc-bad">40.0%</span></td>
+        <td>55.4%</td>
+        <td>2</td>
+        <td>DOWN</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-low">
+        <td><strong>AMZN</strong></td>
+        <td>Technology</td>
+        <td><span class="badge sig-low">LOW CONFIDENCE</span></td>
+        <td><span class="badge pos-hold">Hold</span></td>
+        <td><strong>39.9</strong></td>
+        <td><span class="badge acc-bad">25.0%</span></td>
+        <td>71.4%</td>
+        <td>2</td>
+        <td>DOWN</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-low">
+        <td><strong>EQT</strong></td>
+        <td>Energy</td>
+        <td><span class="badge sig-low">LOW CONFIDENCE</span></td>
+        <td><span class="badge pos-hold">Hold</span></td>
+        <td><strong>39.9</strong></td>
+        <td><span class="badge acc-bad">45.0%</span></td>
+        <td>76.9%</td>
+        <td>3</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-low">
+        <td><strong>VST</strong></td>
+        <td>Energy</td>
+        <td><span class="badge sig-low">LOW CONFIDENCE</span></td>
+        <td><span class="badge pos-hold">Hold</span></td>
+        <td><strong>39.9</strong></td>
+        <td><span class="badge acc-bad">45.0%</span></td>
+        <td>80.5%</td>
+        <td>2</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td>NEUTRAL</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+    <tr class="row-low">
+        <td><strong>CAT</strong></td>
+        <td>Industrials</td>
+        <td><span class="badge sig-low">LOW CONFIDENCE</span></td>
+        <td><span class="badge pos-hold">Hold</span></td>
+        <td><strong>39.9</strong></td>
+        <td><span class="badge acc-bad">35.0%</span></td>
+        <td>72.2%</td>
+        <td>3</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td>UP</td>
+        <td style="color:#64748b;font-size:11px;">$N/A – $N/A</td>
+    </tr>
+    
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Technology</h2><div class='cards'>
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">META</div>
+                <div class="badges">
+                    <span class="badge sig-strong-buy">STRONG BUY</span>
+                    <span class="badge acc-mid">Acc 50.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$1,111.00</strong></div>
+            <div class="stat">Current Value: <strong>$1,072.94</strong></div>
+            <div class="gain" style="color:#e74c3c">▼ $38.06 (-3.43%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $642.32</strong></div>
+            <div class="stat">7-Day Move: <strong>2.37%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 77.1%</strong></div>
+            <div class="stat">Model Accuracy: <strong>50.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>3/3</strong></div>
+            <div class="stat">Conviction Score: <strong>70.8</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-strong-add">Strong Add</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">41.9 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>19.6765</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.1722)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>33.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">NVDA</div>
+                <div class="badges">
+                    <span class="badge sig-conflicted">CONFLICTED</span>
+                    <span class="badge acc-mid">Acc 55.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$1,111.00</strong></div>
+            <div class="stat">Current Value: <strong>$1,099.32</strong></div>
+            <div class="gain" style="color:#e74c3c">▼ $11.68 (-1.05%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $189.1</strong></div>
+            <div class="stat">7-Day Move: <strong>3.21%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>DOWN 76.5%</strong></div>
+            <div class="stat">Model Accuracy: <strong>55.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>59.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-review">Review</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">48.8 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>6.1575</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">BULLISH (0.4342)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>2.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">TSLA</div>
+                <div class="badges">
+                    <span class="badge sig-conflicted">CONFLICTED</span>
+                    <span class="badge acc-good">Acc 65.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$1,111.00</strong></div>
+            <div class="stat">Current Value: <strong>$1,087.79</strong></div>
+            <div class="gain" style="color:#e74c3c">▼ $23.21 (-2.09%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#e74c3c">DOWN $364.09</strong></div>
+            <div class="stat">7-Day Move: <strong>-7.96%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 66.1%</strong></div>
+            <div class="stat">Model Accuracy: <strong>65.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>1/3</strong></div>
+            <div class="stat">Conviction Score: <strong>59.1</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-review">Review</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">42.9 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>13.8521</strong></div>
+            <div class="stat">News: <strong style="color:#f1c40f">NEUTRAL (0.0742)</strong></div>
+            <div class="stat">Dividend: <strong>NO</strong></div>
+            <div class="stat">Yield: <strong>0.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">PLTR</div>
+                <div class="badges">
+                    <span class="badge sig-conflicted">CONFLICTED</span>
+                    <span class="badge acc-mid">Acc 50.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$1,112.00</strong></div>
+            <div class="stat">Current Value: <strong>$1,186.63</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $74.63 (6.71%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#e74c3c">DOWN $135.27</strong></div>
+            <div class="stat">7-Day Move: <strong>-11.43%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 55.7%</strong></div>
+            <div class="stat">Model Accuracy: <strong>50.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>55.6</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-review">Review</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">55.0 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>6.7181</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.1686)</strong></div>
+            <div class="stat">Dividend: <strong>NO</strong></div>
+            <div class="stat">Yield: <strong>0.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">GOOGL</div>
+                <div class="badges">
+                    <span class="badge sig-conflicted">CONFLICTED</span>
+                    <span class="badge acc-mid">Acc 50.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$1,111.00</strong></div>
+            <div class="stat">Current Value: <strong>$1,109.18</strong></div>
+            <div class="gain" style="color:#e74c3c">▼ $1.82 (-0.16%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#e74c3c">DOWN $303.98</strong></div>
+            <div class="stat">7-Day Move: <strong>-0.52%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 54.3%</strong></div>
+            <div class="stat">Model Accuracy: <strong>50.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>55.1</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-review">Review</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">45.4 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>7.7763</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.2332)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>27.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">AMD</div>
+                <div class="badges">
+                    <span class="badge sig-neutral">NO SIGNAL</span>
+                    <span class="badge acc-mid">Acc 55.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$1,111.00</strong></div>
+            <div class="stat">Current Value: <strong>$1,087.09</strong></div>
+            <div class="gain" style="color:#e74c3c">▼ $23.91 (-2.15%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $206.94</strong></div>
+            <div class="stat">7-Day Move: <strong>5.27%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 50.7%</strong></div>
+            <div class="stat">Model Accuracy: <strong>55.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>3/3</strong></div>
+            <div class="stat">Conviction Score: <strong>49.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-neutral">Neutral</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">44.2 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>9.5856</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.2169)</strong></div>
+            <div class="stat">Dividend: <strong>NO</strong></div>
+            <div class="stat">Yield: <strong>0.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">AAPL</div>
+                <div class="badges">
+                    <span class="badge sig-low">LOW CONFIDENCE</span>
+                    <span class="badge acc-bad">Acc 35.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$1,111.00</strong></div>
+            <div class="stat">Current Value: <strong>$1,066.90</strong></div>
+            <div class="gain" style="color:#e74c3c">▼ $44.10 (-3.97%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#e74c3c">DOWN $251.79</strong></div>
+            <div class="stat">7-Day Move: <strong>-0.41%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 61.2%</strong></div>
+            <div class="stat">Model Accuracy: <strong>35.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>1/3</strong></div>
+            <div class="stat">Conviction Score: <strong>39.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-hold">Hold</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">38.7 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>5.9827</strong></div>
+            <div class="stat">News: <strong style="color:#f1c40f">NEUTRAL (0.1149)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>41.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">MSFT</div>
+                <div class="badges">
+                    <span class="badge sig-low">LOW CONFIDENCE</span>
+                    <span class="badge acc-bad">Acc 40.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$1,111.00</strong></div>
+            <div class="stat">Current Value: <strong>$1,107.86</strong></div>
+            <div class="gain" style="color:#e74c3c">▼ $3.14 (-0.28%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#e74c3c">DOWN $370.93</strong></div>
+            <div class="stat">7-Day Move: <strong>-7.26%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>DOWN 55.4%</strong></div>
+            <div class="stat">Model Accuracy: <strong>40.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>39.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-hold">Hold</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">42.9 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>9.1912</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.2337)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>91.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">AMZN</div>
+                <div class="badges">
+                    <span class="badge sig-low">LOW CONFIDENCE</span>
+                    <span class="badge acc-bad">Acc 25.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$1,111.00</strong></div>
+            <div class="stat">Current Value: <strong>$1,120.10</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $9.10 (0.82%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#e74c3c">DOWN $206.63</strong></div>
+            <div class="stat">7-Day Move: <strong>-2.41%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 71.4%</strong></div>
+            <div class="stat">Model Accuracy: <strong>25.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>39.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-hold">Hold</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">47.1 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>5.919</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.1685)</strong></div>
+            <div class="stat">Dividend: <strong>NO</strong></div>
+            <div class="stat">Yield: <strong>0.0%</strong></div>
+        </div>
+        </div><h2>Energy</h2><div class='cards'>
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">COP</div>
+                <div class="badges">
+                    <span class="badge sig-strong-buy">STRONG BUY</span>
+                    <span class="badge acc-mid">Acc 60.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$833.00</strong></div>
+            <div class="stat">Current Value: <strong>$1,046.99</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $213.99 (25.69%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $135.62</strong></div>
+            <div class="stat">7-Day Move: <strong>11.79%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 73.5%</strong></div>
+            <div class="stat">Model Accuracy: <strong>60.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>3/3</strong></div>
+            <div class="stat">Conviction Score: <strong>73.4</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-strong-add">Strong Add</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">68.7 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>3.2131</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.1642)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>2.77%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">EQT</div>
+                <div class="badges">
+                    <span class="badge sig-low">LOW CONFIDENCE</span>
+                    <span class="badge acc-bad">Acc 45.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$833.00</strong></div>
+            <div class="stat">Current Value: <strong>$956.29</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $123.29 (14.8%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $67.64</strong></div>
+            <div class="stat">7-Day Move: <strong>5.18%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 76.9%</strong></div>
+            <div class="stat">Model Accuracy: <strong>45.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>3/3</strong></div>
+            <div class="stat">Conviction Score: <strong>39.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-hold">Hold</span></div>
+            <div class="stat">RSI: <strong style="color:#e74c3c">70.8 (OVERBOUGHT)</strong></div>
+            <div class="stat">ATR: <strong>1.7024</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.1776)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>1.03%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">VST</div>
+                <div class="badges">
+                    <span class="badge sig-low">LOW CONFIDENCE</span>
+                    <span class="badge acc-bad">Acc 45.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$834.00</strong></div>
+            <div class="stat">Current Value: <strong>$766.21</strong></div>
+            <div class="gain" style="color:#e74c3c">▼ $67.79 (-8.13%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $166.53</strong></div>
+            <div class="stat">7-Day Move: <strong>2.8%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 80.5%</strong></div>
+            <div class="stat">Model Accuracy: <strong>45.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>39.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-hold">Hold</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">47.9 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>7.6575</strong></div>
+            <div class="stat">News: <strong style="color:#f1c40f">NEUTRAL (0.1465)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>56.0%</strong></div>
+        </div>
+        </div><h2>Industrials</h2><div class='cards'>
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">GEV</div>
+                <div class="badges">
+                    <span class="badge sig-strong-buy">STRONG BUY</span>
+                    <span class="badge acc-mid">Acc 55.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$667.00</strong></div>
+            <div class="stat">Current Value: <strong>$819.10</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $152.10 (22.8%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $920.99</strong></div>
+            <div class="stat">7-Day Move: <strong>11.32%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 67.4%</strong></div>
+            <div class="stat">Model Accuracy: <strong>55.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>3/3</strong></div>
+            <div class="stat">Conviction Score: <strong>69.0</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-add">Add</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">53.3 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>35.6747</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.3226)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>18.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">PWR</div>
+                <div class="badges">
+                    <span class="badge sig-conflicted">CONFLICTED</span>
+                    <span class="badge acc-mid">Acc 55.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$666.00</strong></div>
+            <div class="stat">Current Value: <strong>$826.59</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $160.59 (24.11%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $611.42</strong></div>
+            <div class="stat">7-Day Move: <strong>6.52%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>DOWN 73.4%</strong></div>
+            <div class="stat">Model Accuracy: <strong>55.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>59.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-review">Review</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">63.1 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>20.4855</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.288)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>8.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">CAT</div>
+                <div class="badges">
+                    <span class="badge sig-low">LOW CONFIDENCE</span>
+                    <span class="badge acc-bad">Acc 35.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$667.00</strong></div>
+            <div class="stat">Current Value: <strong>$776.76</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $109.76 (16.46%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $788.85</strong></div>
+            <div class="stat">7-Day Move: <strong>12.73%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 72.2%</strong></div>
+            <div class="stat">Model Accuracy: <strong>35.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>3/3</strong></div>
+            <div class="stat">Conviction Score: <strong>39.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-hold">Hold</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">46.1 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>26.343</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.2318)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>86.0%</strong></div>
+        </div>
+        </div><h2>Healthcare</h2><div class='cards'>
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">ISRG</div>
+                <div class="badges">
+                    <span class="badge sig-buy">MODERATE BUY</span>
+                    <span class="badge acc-mid">Acc 55.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$666.00</strong></div>
+            <div class="stat">Current Value: <strong>$623.66</strong></div>
+            <div class="gain" style="color:#e74c3c">▼ $42.34 (-6.36%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $491.54</strong></div>
+            <div class="stat">7-Day Move: <strong>1.67%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 78.3%</strong></div>
+            <div class="stat">Model Accuracy: <strong>55.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>66.7</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-add">Add</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">42.5 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>14.2767</strong></div>
+            <div class="stat">News: <strong style="color:#f1c40f">NEUTRAL (0.1165)</strong></div>
+            <div class="stat">Dividend: <strong>NO</strong></div>
+            <div class="stat">Yield: <strong>0.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">LLY</div>
+                <div class="badges">
+                    <span class="badge sig-conflicted">CONFLICTED</span>
+                    <span class="badge acc-good">Acc 75.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$667.00</strong></div>
+            <div class="stat">Current Value: <strong>$682.49</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $15.49 (2.32%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#e74c3c">DOWN $957.81</strong></div>
+            <div class="stat">7-Day Move: <strong>-3.17%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 89.5%</strong></div>
+            <div class="stat">Model Accuracy: <strong>75.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>59.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-review">Review</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">43.8 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>29.9103</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.2324)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>63.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">UNH</div>
+                <div class="badges">
+                    <span class="badge sig-neutral">NO SIGNAL</span>
+                    <span class="badge acc-good">Acc 70.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$667.00</strong></div>
+            <div class="stat">Current Value: <strong>$590.96</strong></div>
+            <div class="gain" style="color:#e74c3c">▼ $76.04 (-11.4%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#e74c3c">DOWN $280.31</strong></div>
+            <div class="stat">7-Day Move: <strong>-1.81%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>DOWN 58.5%</strong></div>
+            <div class="stat">Model Accuracy: <strong>70.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>49.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-neutral">Neutral</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">47.9 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>8.3666</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.1543)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>3.1%</strong></div>
+        </div>
+        </div><h2>Defensive</h2><div class='cards'>
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">PG</div>
+                <div class="badges">
+                    <span class="badge sig-strong-buy">STRONG BUY</span>
+                    <span class="badge acc-mid">Acc 55.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$666.00</strong></div>
+            <div class="stat">Current Value: <strong>$678.46</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $12.46 (1.87%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $160.76</strong></div>
+            <div class="stat">7-Day Move: <strong>5.68%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 89.7%</strong></div>
+            <div class="stat">Model Accuracy: <strong>55.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>3/3</strong></div>
+            <div class="stat">Conviction Score: <strong>77.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-strong-add">Strong Add</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">42.3 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>3.1323</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.1555)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>2.78%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">WMT</div>
+                <div class="badges">
+                    <span class="badge sig-strong-buy">STRONG BUY</span>
+                    <span class="badge acc-mid">Acc 55.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$667.00</strong></div>
+            <div class="stat">Current Value: <strong>$742.08</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $75.08 (11.26%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $142.64</strong></div>
+            <div class="stat">7-Day Move: <strong>13.22%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>UP 66.3%</strong></div>
+            <div class="stat">Model Accuracy: <strong>55.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>3/3</strong></div>
+            <div class="stat">Conviction Score: <strong>68.5</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-add">Add</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">52.4 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>2.9787</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.1611)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>79.0%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">COST</div>
+                <div class="badges">
+                    <span class="badge sig-conflicted">CONFLICTED</span>
+                    <span class="badge acc-mid">Acc 50.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$667.00</strong></div>
+            <div class="stat">Current Value: <strong>$711.24</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $44.24 (6.63%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $1018.73</strong></div>
+            <div class="stat">7-Day Move: <strong>1.7%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>DOWN 57.0%</strong></div>
+            <div class="stat">Model Accuracy: <strong>50.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>1/3</strong></div>
+            <div class="stat">Conviction Score: <strong>49.5</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-review">Review</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">54.3 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>19.2661</strong></div>
+            <div class="stat">News: <strong style="color:#f1c40f">NEUTRAL (0.1339)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>52.0%</strong></div>
+        </div>
+        </div><h2>Utilities</h2><div class='cards'>
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">XLU</div>
+                <div class="badges">
+                    <span class="badge sig-conflicted">CONFLICTED</span>
+                    <span class="badge acc-mid">Acc 50.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$500.00</strong></div>
+            <div class="stat">Current Value: <strong>$536.87</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $36.87 (7.37%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $50.48</strong></div>
+            <div class="stat">7-Day Move: <strong>6.81%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>DOWN 76.1%</strong></div>
+            <div class="stat">Model Accuracy: <strong>50.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>59.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-review">Review</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">63.0 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>0.7497</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.3022)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>2.42%</strong></div>
+        </div>
+        
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">NEE</div>
+                <div class="badges">
+                    <span class="badge sig-conflicted">CONFLICTED</span>
+                    <span class="badge acc-good">Acc 65.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$500.00</strong></div>
+            <div class="stat">Current Value: <strong>$552.28</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $52.28 (10.46%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $93.87</strong></div>
+            <div class="stat">7-Day Move: <strong>1.13%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>DOWN 75.9%</strong></div>
+            <div class="stat">Model Accuracy: <strong>65.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>2/3</strong></div>
+            <div class="stat">Conviction Score: <strong>59.9</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-review">Review</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">58.9 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>2.0654</strong></div>
+            <div class="stat">News: <strong style="color:#2ecc71">SOMEWHAT-BULLISH (0.1774)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>2.69%</strong></div>
+        </div>
+        </div><h2>Real Estate</h2><div class='cards'>
+        <div class="card">
+            <div class="card-top">
+                <div class="ticker">VNQ</div>
+                <div class="badges">
+                    <span class="badge sig-conflicted">CONFLICTED</span>
+                    <span class="badge acc-mid">Acc 55.0%</span>
+                </div>
+            </div>
+
+            <div class="stat">Invested: <strong>$500.00</strong></div>
+            <div class="stat">Current Value: <strong>$514.83</strong></div>
+            <div class="gain" style="color:#2ecc71">▲ $14.83 (2.97%)</div>
+
+            <hr>
+
+            <div class="stat">Ensemble Forecast: <strong style="color:#2ecc71">UP $97.03</strong></div>
+            <div class="stat">7-Day Move: <strong>4.41%</strong></div>
+            <div class="stat">Range: <strong>$N/A – $N/A</strong></div>
+            <div class="stat">Classifier: <strong>DOWN 72.5%</strong></div>
+            <div class="stat">Model Accuracy: <strong>55.0%</strong></div>
+            <div class="stat">Vote Alignment: <strong>1/3</strong></div>
+            <div class="stat">Conviction Score: <strong>57.7</strong></div>
+            <div class="stat">Position Size: <span class="badge pos-review">Review</span></div>
+            <div class="stat">RSI: <strong style="color:#f1c40f">46.9 (NEUTRAL)</strong></div>
+            <div class="stat">ATR: <strong>1.3429</strong></div>
+            <div class="stat">News: <strong style="color:#f1c40f">NEUTRAL (0.1065)</strong></div>
+            <div class="stat">Dividend: <strong>YES</strong></div>
+            <div class="stat">Yield: <strong>3.63%</strong></div>
+        </div>
+        </div>
+
+    <h2>Analyst Brief</h2>
+    <div class="ai-box">Analyst brief unavailable from Claude. Top aligned names are PG, COP, META, GEV, WMT. Key conflicted names are NVDA, PWR, LLY, XLU, NEE. Weak-model names are AAPL, MSFT, AMZN, EQT, VST.</div>
+</body>
+</html>

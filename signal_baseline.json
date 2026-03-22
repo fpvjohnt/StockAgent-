@@ -1,0 +1,92 @@
+{
+  "AAPL": {
+    "last_price": 250.12,
+    "predicted_price": 274.46,
+    "lower": 272.91,
+    "upper": 276.02,
+    "forecast_date": "2026-03-15",
+    "direction": "UP",
+    "rsi": 34.6,
+    "rsi_signal": "NEUTRAL"
+  },
+  "TSLA": {
+    "last_price": 391.2,
+    "predicted_price": 362.78,
+    "lower": 355.98,
+    "upper": 369.17,
+    "forecast_date": "2026-03-15",
+    "direction": "DOWN",
+    "rsi": 40.0,
+    "rsi_signal": "NEUTRAL"
+  },
+  "NVDA": {
+    "last_price": 180.25,
+    "predicted_price": 178.49,
+    "lower": 176.05,
+    "upper": 181.2,
+    "forecast_date": "2026-03-15",
+    "direction": "DOWN",
+    "rsi": 45.2,
+    "rsi_signal": "NEUTRAL"
+  },
+  "MSFT": {
+    "last_price": 395.55,
+    "predicted_price": 402.14,
+    "lower": 398.42,
+    "upper": 406.78,
+    "forecast_date": "2026-03-15",
+    "direction": "UP",
+    "rsi": 38.9,
+    "rsi_signal": "NEUTRAL"
+  },
+  "AMZN": {
+    "last_price": 207.67,
+    "predicted_price": 195.26,
+    "lower": 189.35,
+    "upper": 200.77,
+    "forecast_date": "2026-03-15",
+    "direction": "DOWN",
+    "rsi": 41.3,
+    "rsi_signal": "NEUTRAL"
+  },
+  "META": {
+    "last_price": 613.71,
+    "predicted_price": 554.11,
+    "lower": 540.64,
+    "upper": 570.77,
+    "forecast_date": "2026-03-15",
+    "direction": "DOWN",
+    "rsi": 35.8,
+    "rsi_signal": "NEUTRAL"
+  },
+  "GOOGL": {
+    "last_price": 302.28,
+    "predicted_price": 293.55,
+    "lower": 288.63,
+    "upper": 298.35,
+    "forecast_date": "2026-03-15",
+    "direction": "DOWN",
+    "rsi": 41.3,
+    "rsi_signal": "NEUTRAL"
+  },
+  "AMD": {
+    "last_price": 193.39,
+    "predicted_price": 175.48,
+    "lower": 171.23,
+    "upper": 180.18,
+    "forecast_date": "2026-03-15",
+    "direction": "DOWN",
+    "rsi": 41.8,
+    "rsi_signal": "NEUTRAL"
+  },
+  "PLTR": {
+    "last_price": 150.95,
+    "predicted_price": 136.47,
+    "lower": 133.82,
+    "upper": 139.07,
+    "forecast_date": "2026-03-15",
+    "direction": "DOWN",
+    "rsi": 53.2,
+    "rsi_signal": "NEUTRAL"
+  }
+}

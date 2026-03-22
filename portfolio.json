@@ -1,0 +1,38 @@
+{
+  "portfolios": {
+    "tech": {
+      "starting_cash": 10000,
+      "holdings": {
+        "AAPL": { "invested": 1111, "shares": 4.22 },
+        "TSLA": { "invested": 1111, "shares": 2.75 },
+        "NVDA": { "invested": 1111, "shares": 6.00 },
+        "MSFT": { "invested": 1111, "shares": 2.77 },
+        "AMZN": { "invested": 1111, "shares": 5.29 },
+        "META": { "invested": 1111, "shares": 1.71 },
+        "GOOGL": { "invested": 1111, "shares": 3.63 },
+        "AMD":  { "invested": 1111, "shares": 5.53 },
+        "PLTR": { "invested": 1112, "shares": 7.77 }
+      }
+    },
+    "diversified": {
+      "starting_cash": 10000,
+      "holdings": {
+        "COP":  { "invested": 833, "shares": 8.63 },
+        "EQT":  { "invested": 833, "shares": 14.87 },
+        "VST":  { "invested": 834, "shares": 4.73 },
+        "CAT":  { "invested": 667, "shares": 1.11 },
+        "GEV":  { "invested": 667, "shares": 0.99 },
+        "PWR":  { "invested": 666, "shares": 1.44 },
+        "LLY":  { "invested": 667, "shares": 0.69 },
+        "UNH":  { "invested": 667, "shares": 2.07 },
+        "ISRG": { "invested": 666, "shares": 1.29 },
+        "WMT":  { "invested": 667, "shares": 5.89 },
+        "COST": { "invested": 667, "shares": 0.71 },
+        "PG":   { "invested": 666, "shares": 4.46 },
+        "XLU":  { "invested": 500, "shares": 11.36 },
+        "NEE":  { "invested": 500, "shares": 5.95 },
+        "VNQ":  { "invested": 500, "shares": 5.54 }
+      }
+    }
+  }
+}

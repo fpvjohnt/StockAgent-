@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Dashboard Server",
+      "runtimeExecutable": "C:\\Users\\John Tapia\\AppData\\Local\\Python\\bin\\python.exe",
+      "runtimeArgs": ["-m", "http.server", "8080", "--directory", "C:\\Users\\John Tapia\\Desktop\\ai_stock_agent"],
+      "port": 8080
+    },
+    {
+      "name": "Dashboard v2 Generator",
+      "runtimeExecutable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+        "C:\\Users\\John Tapia\\Desktop\\ai_stock_agent\\start_dashboard.ps1"],
+      "port": 8080
+    },
+    {
+      "name": "Dashboard v1 Generator",
+      "runtimeExecutable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command",
+        "$env:PYTHONPATH='C:\\Users\\John Tapia\\Desktop\\ai_stock_agent\\.venv\\Lib\\site-packages'; Set-Location 'C:\\Users\\John Tapia\\Desktop\\ai_stock_agent'; & 'C:\\Users\\John Tapia\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe' 'C:\\Users\\John Tapia\\Desktop\\ai_stock_agent\\dashboard.py'; & 'C:\\Users\\John Tapia\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe' -m http.server 8080"],
+      "port": 8080
+    }
+  ]
+}
